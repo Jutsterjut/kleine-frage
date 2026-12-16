@@ -450,9 +450,9 @@
         </svg>
       </div>
 
-      <span class="success-badge">Yaaay! 💕</span>
+      <span class="success-badge" id="success-badge">Yaaay! 💕</span>
       <h1 id="success-title">Dankeschön, ich wusste es! ❤️</h1>
-      <p class="subtitle" id="success-subtitle">Du hast mich gerade mega glücklich gemacht 🥰✨</p>
+      <p class="subtitle" id="success-subtitle">Wann geht's los? 💕</p>
 
       <button type="button" class="replay-btn" id="btn-replay">↻ Nochmal ansehen</button>
     </section>
@@ -460,39 +460,65 @@
 
   <!-- Vollbild-Ja-Button nach dem letzten "Nein" -->
   <button type="button" class="btn-yes-fullscreen hidden-view" id="btn-yes-fullscreen">
-    <span>JA! 💖</span>
+    <span id="btn-yes-fullscreen-title">JA! 💖</span>
     <span class="btn-yes-sub" id="btn-yes-fullscreen-sub">Jetzt gibt es nur noch eine Antwort 😄💕</span>
   </button>
 
   <script>
-    // =====================================================
-    // HIER KANNST DU DIE TEXTE GANZ EINFACH ANPASSEN:
-    // =====================================================
-    const CONFIG = {
-      frage: "Willst du mit mir zusammen sein?",
-      untertitelStart: "Ich musste dich das einfach fragen 💌",
-      jaText: "Ja 💖",
-      jaVollbildUntertitel: "Jetzt gibt es nur noch eine Antwort 😄💕",
-      erfolgTitel: "Dankeschön, ich wusste es! ❤️",
-      erfolgUntertitel: "Du hast mich gerade mega glücklich gemacht 🥰✨",
-      neinStufen: [
-        { nein: "Bist du sicher?", untertitel: "Überleg es dir lieber nochmal 🙈" },
-        { nein: "Wirklich sicher?", untertitel: "Ganz, ganz sicher? 🥺" },
-        { nein: "Bitteee? 🥺", untertitel: "Schau mal, wie nett der Ja-Button ist..." },
-        { nein: "Überleg's dir gut!", untertitel: "Mein Herz wartet schon 💓" },
-        { nein: "Du brichst mir das Herz 💔", untertitel: "Komm schon, drück einfach auf Ja!" },
-        { nein: "Letzte Chance...", untertitel: "Der Nein-Button wird immer kleiner 👀" }
-      ]
-    };
+    // =========================================================================
+    // ALLE TEXTE ZUM EINFACHEN ÄNDERN (einfach zwischen den Anführungszeichen)
+    // =========================================================================
+
+    // Startseite (Die Frage)
+    const FRAGE                  = "Willst du mit mir zusammen sein?";
+    const UNTERTITEL_START       = "Ich musste dich das einfach fragen 💌";
+    const JA_BUTTON_TEXT         = "Ja 💖";
+    const NEIN_BUTTON_START      = "Nein";
+
+    // Texte auf dem Nein-Button bei jedem Klick auf "Nein"
+    const NEIN_BUTTON_TEXTE = [
+      "Bist du sicher?",
+      "Wirklich sicher?",
+      "Bitteee? 🥺",
+      "Überleg's dir gut!",
+      "Du brichst mir das Herz 💔",
+      "Letzte Chance..."
+    ];
+
+    // Untertitel über den Buttons bei jedem Klick auf "Nein"
+    const NEIN_UNTERTITEL_TEXTE = [
+      "Überleg es dir lieber nochmal 🙈",
+      "Ganz, ganz sicher? 🥺",
+      "Schau mal, wie nett der Ja-Button ist...",
+      "Mein Herz wartet schon 💓",
+      "Komm schon, drück einfach auf Ja!",
+      "Der Nein-Button wird immer kleiner 👀"
+    ];
+
+    // Vollbild-Ja-Button (wenn man oft genug auf "Nein" gedrückt hat)
+    const JA_VOLLBILD_TEXT       = "JA! 💖";
+    const JA_VOLLBILD_UNTERTITEL = "Jetzt gibt es nur noch eine Antwort 😄💕";
+
+    // Endbildschirm (nach dem Klick auf "Ja")
+    const ERFOLG_BADGE           = "Yaaay! 💕";
+    const ERFOLG_TITEL           = "Dankeschön, ich wusste es! ❤️";
+    const ERFOLG_UNTERTITEL      = "Wann geht's los? 💕";
+    const NOCHMAL_BUTTON_TEXT    = "↻ Nochmal ansehen";
+
+    // =========================================================================
+    // AB HIER BEGINNT DIE LOGIK (muss nicht geändert werden)
+    // =========================================================================
 
     const questionCard = document.getElementById("question-card");
     const successCard = document.getElementById("success-card");
     const questionTitle = document.getElementById("question-title");
     const questionSubtitle = document.getElementById("question-subtitle");
+    const successBadge = document.getElementById("success-badge");
     const successTitle = document.getElementById("success-title");
     const successSubtitle = document.getElementById("success-subtitle");
     const btnYes = document.getElementById("btn-yes");
     const btnYesFullscreen = document.getElementById("btn-yes-fullscreen");
+    const btnYesFullscreenTitle = document.getElementById("btn-yes-fullscreen-title");
     const btnYesFullscreenSub = document.getElementById("btn-yes-fullscreen-sub");
     const btnNo = document.getElementById("btn-no");
     const btnReplay = document.getElementById("btn-replay");
@@ -500,15 +526,19 @@
     const faceSurprised = document.getElementById("face-surprised");
     const facePleading = document.getElementById("face-pleading");
 
-    questionTitle.textContent = CONFIG.frage;
-    questionSubtitle.textContent = CONFIG.untertitelStart;
-    btnYes.textContent = CONFIG.jaText;
-    btnYesFullscreenSub.textContent = CONFIG.jaVollbildUntertitel;
-    successTitle.textContent = CONFIG.erfolgTitel;
-    successSubtitle.textContent = CONFIG.erfolgUntertitel;
+    questionTitle.textContent = FRAGE;
+    questionSubtitle.textContent = UNTERTITEL_START;
+    btnYes.textContent = JA_BUTTON_TEXT;
+    btnNo.textContent = NEIN_BUTTON_START;
+    btnYesFullscreenTitle.textContent = JA_VOLLBILD_TEXT;
+    btnYesFullscreenSub.textContent = JA_VOLLBILD_UNTERTITEL;
+    successBadge.textContent = ERFOLG_BADGE;
+    successTitle.textContent = ERFOLG_TITEL;
+    successSubtitle.textContent = ERFOLG_UNTERTITEL;
+    btnReplay.textContent = NOCHMAL_BUTTON_TEXT;
 
     let noClicks = 0;
-    const maxClicksBeforeFullscreen = CONFIG.neinStufen.length + 1;
+    const maxClicksBeforeFullscreen = NEIN_BUTTON_TEXTE.length + 1;
 
     function setFace(mode) {
       faceHappy.style.display = mode === "happy" ? "block" : "none";
@@ -535,10 +565,12 @@
       const noScale = Math.max(0.7, 1 - noClicks * 0.05);
       btnNo.style.transform = "scale(" + noScale.toFixed(2) + ")";
 
-      const step = CONFIG.neinStufen[noClicks - 1];
-      if (step) {
-        btnNo.textContent = step.nein;
-        questionSubtitle.textContent = step.untertitel;
+      const idx = noClicks - 1;
+      if (NEIN_BUTTON_TEXTE[idx]) {
+        btnNo.textContent = NEIN_BUTTON_TEXTE[idx];
+      }
+      if (NEIN_UNTERTITEL_TEXTE[idx]) {
+        questionSubtitle.textContent = NEIN_UNTERTITEL_TEXTE[idx];
       }
 
       if (noClicks === 1) {
@@ -575,10 +607,10 @@
       btnYes.style.fontSize = "";
       btnYes.style.padding = "";
       btnYes.style.minWidth = "";
-      btnYes.textContent = CONFIG.jaText;
+      btnYes.textContent = JA_BUTTON_TEXT;
       btnNo.style.transform = "";
-      btnNo.textContent = "Nein";
-      questionSubtitle.textContent = CONFIG.untertitelStart;
+      btnNo.textContent = NEIN_BUTTON_START;
+      questionSubtitle.textContent = UNTERTITEL_START;
       setFace("happy");
       successCard.classList.add("hidden-view");
       questionCard.classList.remove("hidden-view");

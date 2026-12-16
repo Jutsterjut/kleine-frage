@@ -25,4 +25,4 @@ Stattdessen lädst du den Ordner kostenlos auf einen seriösen **HTTPS-Anbieter*
 Ebenfalls kostenlos mit automatischem HTTPS-Zertifikat und sehr gutem Ruf bei Virenscannern & Browsern.
 
 ## Texte anpassen
-Öffne `index.html` mit einem Texteditor und ändere ganz einfach die Texte im Block `const CONFIG = { ... }` (ab Zeile 471).
+Öffne `index.html` mit einem Texteditor (oder direkt auf GitHub über das Stift-Symbol) und ändere ganz einfach die `const`-Variablen im Abschnitt **ALLE TEXTE ZUM EINFACHEN ÄNDERN** (ab Zeile 472).
